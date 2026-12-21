@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Жизнь слова в цифровой среде — интерактивный словарь интернет-лексики и результаты студенческого исследования РАНХиГС.">
+  <title>Жизнь слова — цифровой словарь</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <a class="skip-link" href="#dictionary">К словарю</a>
+  <header class="topbar" id="top">
+    <div class="topbar-inner container">
+      <a class="brand" href="#top" aria-label="Жизнь слова — на главную">
+        <span class="brand-symbol" aria-hidden="true">ж<span class="brand-divider"></span>с</span>
+        <span class="brand-copy">ЖИЗНЬ СЛОВА <small>ЦИФРОВАЯ СРЕДА / 2026</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#dictionary">Словарь</a>
+        <a href="#research">Исследование</a>
+        <a href="#about">О проекте</a>
+      </nav>
+      <a class="nav-cta" href="#dictionary">Искать слово <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" id="mobileMenu" aria-label="Мобильная навигация" hidden>
+      <a href="#dictionary">Словарь</a><a href="#research">Исследование</a><a href="#about">О проекте</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> СТУДЕНЧЕСКОЕ ИССЛЕДОВАНИЕ <span class="eyebrow-sep">/</span> РАНХИГС</div>
+          <h1 id="heroTitle">ЖИЗНЬ<br><em>СЛОВА</em><span class="h1-point">.</span></h1>
+          <p class="hero-lead">В цифровой среде.<br>Множество новых смыслов.</p>
+          <p class="hero-desc">Как интернет меняет привычные слова, создает новые выражения и влияет на то, как мы понимаем друг друга.</p>
+          <div class="hero-actions"><a class="button button-light" href="#dictionary">Открыть словарь <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#research">Результаты опроса <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-bottomline"><span>ИЭМИТ · ПРИКЛАДНАЯ ИНФОРМАТИКА</span><span>01 / 03</span></div>
+        </div>
+        <div class="hero-art" aria-label="Цифровой коллаж о коммуникации в интернете">
+          <img class="hero-photo" src="hero-collage.webp" alt="Коллаж из цифровых экранов и человеческого лица" width="850" height="1120">
+          <div class="hero-art-top"><span>LANGUAGE / NEXT GENERATION</span><span aria-hidden="true">✳</span></div>
+          <div class="hero-art-orb" aria-hidden="true"></div>
+          <div class="hero-art-caption"><span>СЛОВО <span class="caption-x">×</span> КОНТЕКСТ</span><small>НОВЫЙ СМЫСЛ</small></div>
+        </div>
+      </div>
+      <div class="marquee-stats" aria-label="Ключевые числа проекта">
+        <div><strong>18</strong><span>слов в словаре</span></div><i aria-hidden="true"></i>
+        <div><strong>31</strong><span>участник опроса</span></div><i aria-hidden="true"></i>
+        <div><strong>03</strong><span>способа изменения речи</span></div>
+        <span class="stats-label">МАТЕРИАЛЫ ПРОЕКТА / 2026</span>
+      </div>
+    </section>
+
+    <section class="dictionary-section container section-pad" id="dictionary" aria-labelledby="dictionaryTitle">
+      <div class="section-overline"><span>01 / ИНТЕРАКТИВНЫЙ СЛОВАРЬ</span><span>СЛОВО — КОНТЕКСТ — ЗНАЧЕНИЕ</span></div>
+      <div class="section-heading">
+        <h2 id="dictionaryTitle">Знакомые слова.<br><span class="muted-h2">Новые смыслы.</span></h2>
+        <p>Выберите выражение, чтобы увидеть его обычное и интернет-значение, происхождение и пример употребления.</p>
+      </div>
+      <div class="dictionary-panel">
+        <div class="dictionary-controls">
+          <label class="searchbox" for="searchInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg><input id="searchInput" type="search" placeholder="Найти слово: база, вайб, кринж..." autocomplete="off" spellcheck="false"><span class="search-shortcut" aria-hidden="true">/</span></label>
+          <span class="dictionary-counter" id="dictionaryCounter" aria-live="polite">18 / 18</span>
+        </div>
+        <div class="chipbar" role="group" aria-label="Фильтры словаря">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true">Все слова <span>18</span></button>
+          <button type="button" class="chip" data-filter="shift" aria-pressed="false">Новые значения <span>06</span></button>
+          <button type="button" class="chip" data-filter="borrowed" aria-pressed="false">Заимствования <span>10</span></button>
+          <button type="button" class="chip" data-filter="derived" aria-pressed="false">Словообразование <span>02</span></button>
+        </div>
+        <div class="word-grid" id="wordGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><span class="empty-glyph" aria-hidden="true">∅</span><h3>Ничего не найдено</h3><p>Попробуйте другое слово или сбросьте фильтр.</p><button class="button button-light" id="resetSearch" type="button">Показать все</button></div>
+        <div class="dictionary-foot"><span>Нажмите на карточку, чтобы прочитать подробнее.</span><span>Примеры составлены для пояснения значения.</span></div>
+      </div>
+    </section>
+
+    <section class="editorial-band" aria-label="Особенности языка интернета">
+      <div class="container editorial-grid">
+        <div class="editorial-img"><img src="people.webp" alt="Люди пользуются смартфонами" width="720" height="720" loading="lazy"></div>
+        <div class="editorial-text"><span class="mini-label">НЕ ТОЛЬКО НОВЫЕ СЛОВА</span><h2>Смысл зависит<br>от <i>контекста.</i></h2><p>«Гениально» может быть искренней похвалой или иронией. «База» — основой чего-либо или знаком согласия. Мы исследуем не только слова, но и ситуации, в которых они звучат.</p><a class="inline-link" href="#research">Посмотреть результаты опроса <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="research-section container section-pad" id="research" aria-labelledby="researchTitle">
+      <div class="section-overline"><span>02 / НАШЕ ИССЛЕДОВАНИЕ</span><span>ЯНДЕКС ФОРМЫ · ДЕКАБРЬ 2026</span></div>
+      <div class="section-heading research-heading"><h2 id="researchTitle">Как люди<br><span class="muted-h2">понимают слова?</span></h2><p>Мы провели анонимный онлайн-опрос из семи вопросов. Ниже — реальные агрегированные ответы, без вымышленных результатов.</p></div>
+      <div class="research-hero">
+        <div class="respondents-panel"><span class="mini-label">АНОНИМНЫЙ ОПРОС / 2026</span><div class="big-number" id="respondentsTotal">31</div><div class="big-label">участник<br>исследования</div><div class="respondents-decoration" aria-hidden="true">✳</div><span class="panel-foot">4 возрастные группы</span></div>
+        <div class="insight-panels" id="insightPanels" aria-label="Основные результаты опроса"></div>
+      </div>
+      <div class="research-charts">
+        <article class="chart-card"><div class="chart-head"><div><span class="mini-label">01 / ПРИВЫЧКА</span><h3>Как часто используют сленг?</h3></div><span class="chart-n">n = 31</span></div><div id="usageChart" class="bar-list"></div></article>
+        <article class="chart-card"><div class="chart-head"><div><span class="mini-label">02 / ПОЛЕЗНОСТЬ</span><h3>Нужен ли сайт-словарь?</h3></div><span class="chart-n">n = 31</span></div><div class="donut-zone"><div class="donut" id="usefulDonut" role="img" aria-label="Ответы о полезности словаря"><div class="donut-center"><strong id="donutValue">48%</strong><span>ответили «да»</span></div></div><div class="donut-legend" id="usefulLegend"></div></div></article>
+        <article class="chart-card"><div class="chart-head"><div><span class="mini-label">03 / ВОЗРАСТ</span><h3>Кто участвовал в опросе?</h3></div><span class="chart-n">n = 31</span></div><div id="ageChart" class="bar-list"></div></article>
+        <article class="chart-card sample-card"><div class="chart-head"><div><span class="mini-label">04 / ОТКРЫТЫЙ ВОПРОС</span><h3>Что для людей значит «база»?</h3></div></div><p>Ответы показали разные оттенки понимания: согласие, очевидность, норму и прямое значение слова. Вот несколько анонимных формулировок:</p><div id="openResponses" class="response-quotes"></div></article>
+      </div>
+      <div class="research-conclusion"><div><span class="mini-label">ВЫВОД И ОГРАНИЧЕНИЕ</span><h3>Интернет расширяет значение слов, но контекст остается решающим.</h3></div><p>Большинство опрошенных знакомы с исследованными выражениями, однако ответы не всегда совпадают. В исследовании участвовал 31 человек, причем возрастные группы представлены неравномерно. Эти результаты описывают только нашу выборку и не позволяют делать выводы обо всех носителях языка.</p></div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="aboutTitle"><div class="container about-grid">
+      <div class="about-heading"><div class="section-overline"><span>03 / О ПРОЕКТЕ</span></div><h2 id="aboutTitle">ЯЗЫК<br>НИКОГДА<br><span>НЕ СТОИТ</span><br>НА МЕСТЕ.</h2><div class="orbit-mark" aria-hidden="true"><span>✳</span></div></div>
+      <div class="about-content"><div class="about-intro">Цель работы — выяснить, как цифровая среда влияет на употребление и восприятие слов в современной русской речи.</div><div class="about-steps"><div><span>01</span><strong>Сравниваем значения</strong><p>Сопоставляем традиционные значения с современным употреблением в сети.</p></div><div><span>02</span><strong>Изучаем восприятие</strong><p>Анализируем ответы онлайн-опроса и учитываем роль контекста.</p></div><div><span>03</span><strong>Создаем словарь</strong><p>Объединяем понятные объяснения и примеры в одном интерактивном продукте.</p></div></div><div class="authors"><span class="mini-label">АВТОРЫ ПРОЕКТА</span><p>Богданова Анастасия Андреевна<br>Ишина Елизавета Александровна</p><small>РАНХиГС · ИЭМиТ · Прикладная информатика · «Прикладные системы искусственного интеллекта» · Группа 178</small></div></div>
+    </div></section>
+
+    <section class="sources-section container"><div class="sources-box"><div><span class="mini-label">ИСТОЧНИКИ И МЕТОДЫ</span><h3>На чем основан словарь</h3><p>Для сопоставления значений использованы лексикографические и лингвистические материалы. Контекстные примеры в карточках составлены специально для пояснения и не выдаются за цитаты из соцсетей. Статистика — только из нашего анонимного опроса.</p></div><div class="sources-links"><a href="https://gramota.ru/" target="_blank" rel="noopener noreferrer">Грамота.ру <span>↗</span></a><a href="https://gramota.ru/journal/stati/zhizn-yazyka/khayp-krinzh-i-krash-na-vsyu-stranu-zachem-media-ispolzuyut-molodezhnyy-yazyk" target="_blank" rel="noopener noreferrer">Молодежный язык в медиа <span>↗</span></a><a href="https://gramota.ru/journal/monologi/krinzh-ili-ne-krinzh-lingvisticheskiy-vzglyad-na-chuvstvo-nelovkosti-v-kommunikatsii" target="_blank" rel="noopener noreferrer">Лингвистика интернет-сленга <span>↗</span></a><a href="https://gramota.ru/journal/stati/zhizn-yazyka/imba-krutizna-kotoroy-net-ravnykh" target="_blank" rel="noopener noreferrer">Семантические изменения <span>↗</span></a></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><div class="footer-brand">ЖИЗНЬ СЛОВА <span>© 2026</span></div><p>Учебный проект по русскому языку / РАНХиГС</p><a href="#top" aria-label="Вернуться наверх">Наверх ↑</a></div></footer>
+
+  <dialog id="wordDialog" class="word-dialog" aria-labelledby="dialogTitle"><div class="dialog-card"><div class="dialog-top"><span class="mini-label">СЛОВАРЬ / ЗНАЧЕНИЯ</span><button class="close-dialog" type="button" id="closeDialog" aria-label="Закрыть карточку">×</button></div><div id="dialogContent"></div></div></dialog>
+  <noscript><div class="noscript">Для работы поиска и карточек включите JavaScript в браузере. Сам сайт не требует подключения к интернету.</div></noscript>
+</body>
+</html>
